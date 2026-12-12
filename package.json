@@ -1,0 +1,54 @@
+{
+  "name": "@local/dsh-tool-pairing-guard",
+  "version": "0.4.0",
+  "private": true,
+  "type": "module",
+  "description": "DSH 出站请求兜底：先把请求体裁进预算，再修复 tool_use/tool_result 配对；健康请求零改动。",
+  "exports": {
+    ".": "./index.js",
+    "./sanitize": "./sanitize.js",
+    "./trim": "./trim.js",
+    "./locale/*.json": "./locale/*.json",
+    "./icon": "./icon.svg"
+  },
+  "files": [
+    "index.js",
+    "sanitize.js",
+    "trim.js",
+    "cordis.patch.yml",
+    "README.md",
+    "LICENSE",
+    "SPEC.md",
+    "docs",
+    "locale/*.json",
+    "icon.svg"
+  ],
+  "dsh": {
+    "bundle": {
+      "patch": "./cordis.patch.yml"
+    }
+  },
+  "author": {
+    "name": "最中幻想",
+    "email": "andyloveanny@wechat"
+  },
+  "license": "MIT",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/qingshanjiluo/dsh-tool-pairing-guard.git"
+  },
+  "homepage": "https://github.com/qingshanjiluo/dsh-tool-pairing-guard#readme",
+  "bugs": {
+    "url": "https://github.com/qingshanjiluo/dsh-tool-pairing-guard/issues"
+  },
+  "keywords": [
+    "dsh",
+    "dsh-plugin",
+    "deepseek-harness",
+    "tool-call",
+    "request-budget"
+  ],
+  "engines": {
+    "node": ">=22"
+  }
+}

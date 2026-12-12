@@ -1,0 +1,22 @@
+- insert:
+    - id: tool-pairing-guard
+      name: '@local/dsh-tool-pairing-guard'
+      config:
+        enabled: true
+        # Provider body budget. `api.dshapi.icu` (the dsh/guan routes) accepts an
+        # 8.00 MiB body and rejects 8.10 MiB with `408 Timed out while reading
+        # request body` after ~60 s; 7 MiB keeps headroom. Set 0 to disable.
+        maxRequestBytes: 7340032
+        # Newest messages never trimmed; keeps the active context intact.
+        keepRecentMessages: 12
+        # Base64-inclusive estimate for one image when sizing the budget.
+        imageEstimateBytes: 1572864
+        # Hard cap on images per request (oldest dropped first). 0 = unlimited.
+        maxRequestImages: 8
+        # Per-route overrides. The DeepSeek Messages route validates tool
+        # pairing strictly, and its upstream truncates long histories; a cut
+        # landing inside a tool round produces the "tool_use ids were found
+        # without tool_result blocks" rejection. 1 MiB keeps the whole prefix
+        # well inside any window so no upstream cut happens.
+        providerBudgets:
+          deepseek-account: 1048576

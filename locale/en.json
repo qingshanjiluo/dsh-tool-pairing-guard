@@ -1,0 +1,7 @@
+{
+  "meta": {
+    "title": "Request budget and pairing guard",
+    "description": "Repairs outbound model requests so every tool call is followed by its tool result, and trims oversized request bodies before repairing. Keeps strict Messages providers such as DeepSeek from rejecting a session that was switched between routes, and keeps large requests under gateway body limits. Healthy requests pass through untouched; dryRun and repair/trim counters are available for diagnosis.",
+    "detail": "docs/DETAIL.md"
+  }
+}
